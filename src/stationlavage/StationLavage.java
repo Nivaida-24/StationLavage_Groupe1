@@ -44,12 +44,6 @@ public class StationLavage {
         Etablissement e = new Etablissement("Station de lavage");
         e.afficher();
 
-        //Recherche d'un client
-        System.out.println();
-        System.out.println("Comparaison de clients");
-        System.out.println("Leclerc après Dupont ? " + c1.placerApres(c2));
-        System.out.println("Dupont après Leclerc ? " + c2.placerApres(c1));
-
         //Ajout de clients
         System.out.println();
         System.out.println("Ajout de clients");
