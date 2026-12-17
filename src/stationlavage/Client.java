@@ -50,6 +50,24 @@ public class Client {
     public String getEmail(){
         return email;
     }
+
+    public boolean placerApres(Client clientCompare){
+        int comp = nomClient.compareToIgnoreCase(clientCompare.getNomClient());
+            if(comp == 0){
+                return numTel.compareTo(clientCompare.numTel);
+            }
+            return comp > 0;
+        }
+
+    @Override
+    public String toString(){
+        String ch = "Client n°" + numClient + " : " + nomClient + " - tél : " + numTel;
+        if (email != null) {
+            ch = ch + " - email : " + email;
+        }
+        return ch;
+    }
+    
     
     
     
