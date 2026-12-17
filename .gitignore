@@ -1,0 +1,14 @@
+# Fichiers compilés par NetBeans
+build/
+dist/
+*.class
+
+# Réglages personnels de NetBeans
+nbproject/private/
+
+# Réglages de VS Code
+.vscode/
+
+# Fichiers créés par Windows et macOS
+Thumbs.db
+.DS_Store
