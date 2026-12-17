@@ -57,7 +57,12 @@ public class Prestation {
     
     public double nettoyage(){
         prix = lavage()+ sechage();
-        return prix;         
+        return prix;
     }
-    
+
+    @Override
+    public String toString(){
+        return "véhicule n°" + idVehicule + ", catégorie " + categorieVehicule;
+    }
+
 }

@@ -93,7 +93,7 @@ public class Etablissement {
         Client nouveauClient = new Client(nbClients + 1, nomClient, numTel, email);
 
         int position = nbClients;
-        while (position > 0 && clients[position - 1].getNomClient().compareTo(nomClient) > 0) {
+        while (position > 0 && clients[position - 1].placerApres(nouveauClient)) {
             clients[position] = clients[position - 1];
             position--;
         }

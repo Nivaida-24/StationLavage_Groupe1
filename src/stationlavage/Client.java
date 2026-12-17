@@ -54,7 +54,7 @@ public class Client {
     public boolean placerApres(Client clientCompare){
         int comp = nomClient.compareToIgnoreCase(clientCompare.getNomClient());
             if(comp == 0){
-                return numTel.compareTo(clientCompare.numTel);
+                return numTel.compareTo(clientCompare.numTel) > 0;
             }
             return comp > 0;
         }

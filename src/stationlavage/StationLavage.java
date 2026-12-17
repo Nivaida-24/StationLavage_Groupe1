@@ -8,6 +8,12 @@
  * ============================================================
  */
 package stationlavage;
+
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+
 public class StationLavage {
     public static void main(String[] args) {
         // Création de clients
@@ -47,17 +53,17 @@ public class StationLavage {
         //Ajout de clients
         System.out.println();
         System.out.println("Ajout de clients");
-        e.ajouterClient(c1);
-        e.ajouterClient(c2);
-        e.ajouterClient("Martin Paul","06 11 22 33 44");
-        e.ajouterClient("Los Aj","06 76 54 32 10","los.aj@email.com");
+        e.ajouter("Leclerc Alain","06 12 34 56 78","leclerc.alain@email.com");
+        e.ajouter("Dupont Léanne","06 98 76 54 32");
+        e.ajouter("Martin Paul","06 11 22 33 44");
+        e.ajouter("Los Aj","06 76 54 32 10","los.aj@email.com");
         e.afficher();
 
         //Recherche d'un client
         System.out.println();
         System.out.println("Recherche d'un client");
-        System.out.println("Dupont Léanne : " + e.rechercherClient("Dupont Léanne","06 98 76 54 32"));
-        System.out.println("Durand Marc   : " + e.rechercherClient("Durand Marc", "06 00 00 00 00"));
+        System.out.println("Dupont Léanne : " + e.rechercher("Dupont Léanne","06 98 76 54 32"));
+        System.out.println("Durand Marc   : " + e.rechercher("Durand Marc", "06 00 00 00 00"));
 
         //Calcul des prix 
         System.out.println();
@@ -69,9 +75,9 @@ public class StationLavage {
         //Ajout de rendez-vous
         System.out.println();
         System.out.println("Ajout de rendez-vous");
-        Client c3 = e.rechercherClient("Martin Paul","06 11 22 33 44");
-        Client c2 = e.rechercherClient("Dupont Léanne","06 98 76 54 32");
-        Client c1 = e.rechercherClient("Leclerc Alain","06 12 34 56 78");
+        Client c3 = e.rechercher("Martin Paul","06 11 22 33 44");
+        c2 = e.rechercher("Dupont Léanne","06 98 76 54 32");
+        c1 = e.rechercher("Leclerc Alain","06 12 34 56 78");
 
         LocalDate jour = LocalDate.now().plusDays(1);
         if(jour.getDayOfWeek() == DayOfWeek.MONDAY){
@@ -91,6 +97,7 @@ public class StationLavage {
         System.out.println("Créneau choisi : " + e.rechercher(jour));
 
         System.out.println("Recherche d'un créneau pour une heure");
-        System.out.println("Créneau choisi : " + e.rechercher(jour,LocalTime.of(10,0)));
+        System.out.println("Créneau choisi : " + e.rechercher(LocalTime.of(10,0)));
+    }
 }
 
